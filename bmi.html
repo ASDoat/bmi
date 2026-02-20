@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>BMI</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:sans-serif;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+}
+
+.box{
+  background:#ffffff;
+  padding:40px;
+  border-radius:20px;
+  text-align:center;
+  width:360px;
+  box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+
+h2{
+  margin-top:0;
+  color:#e84393;
+}
+
+input{
+  width:100%;
+  padding:14px;
+  margin:10px 0;
+  border-radius:12px;
+  border:2px solid #ddd;
+  font-size:16px;
+  box-sizing:border-box;
+}
+
+button{
+  margin-top:15px;
+  padding:14px 28px;
+  border:none;
+  border-radius:14px;
+  background:linear-gradient(135deg,#e84393,#6c5ce7);
+  color:white;
+  font-size:18px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.25s;
+}
+
+button:hover{
+  transform:scale(1.07);
+  box-shadow:0 8px 18px rgba(0,0,0,.25);
+}
+
+#r{
+  margin-top:20px;
+  font-size:22px;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>BMI Calculator</h2>
+
+  <input id="w" type="number" placeholder="น้ำหนัก (kg)">
+  <input id="h" type="number" placeholder="ส่วนสูง (cm)">
+
+  <button onclick="bmi()">คำนวณ BMI</button>
+
+  <div id="r"></div>
+</div>
+
+<script>
+function bmi(){
+
+  let w=document.getElementById("w").value;
+  let h=document.getElementById("h").value/100;
+  let r=document.getElementById("r");
+
+  if(!w || !h){
+    r.innerHTML="กรอกข้อมูลให้ครบก่อน";
+    r.style.color="black";
+    return;
+  }
+
+  let b=(w/(h*h)).toFixed(2);
+
+  let text="",color="";
+
+  if(b<18.5){text="ผอม";color="#3498db";}
+  else if(b<23){text="ปกติ";color="#2ecc71";}
+  else if(b<25){text="น้ำหนักเกิน";color="#f39c12";}
+  else{text="อ้วน";color="#e74c3c";}
+
+  r.innerHTML="BMI "+b+" ("+text+")";
+  r.style.color=color;
+}
+</script>
+
+</body>
+</html>
